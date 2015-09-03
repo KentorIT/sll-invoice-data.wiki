@@ -22,6 +22,6 @@ Open a browser and navigate to:
 `http://localhost:8082`
 
 ## Format source file headers
-In order to succeed with a build all source files must have an appropriate file header (see /LICENSE.txt), and there's a plugin to fix this automatically. from directory ~/sll-invocie-data/invoice-data run
+In order to succeed with a build all source files must have an appropriate file header (see `/LICENSE.txt`), and there's a plugin to fix this automatically. from directory `~/sll-invocie-data/invoice-data` run
 
 `$ mvn license:format`
