@@ -1,10 +1,10 @@
-# Introduction
-The following model (Git branching & merging) is practiced: http://nvie.com/posts/a-successful-git-branching-model/
+## Introduction
+The following model (Git branching & merging) is practiced: [http://nvie.com/posts/a-successful-git-branching-model/](http://nvie.com/posts/a-successful-git-branching-model/)
 
 In short there are two branches that exists forever:
 
-* master (the main branch)
-* develop (the development branch)
+* **master** (the main branch)
+* **develop** (the development branch)
 Developer checks out develop branch and only the most stable versions are merged into master.
 
 ## Production bug
@@ -18,4 +18,4 @@ At this stage develop branch might be unstable then
 ***
 
 ## For release
-Please look at the Release page
+Please look at the [Release](Release) page
