@@ -33,6 +33,7 @@ Entity beans are JPA annotated and can be found in the package `se.sll.invoiceda
 
 Please note: each persistent entity bean has to be registered in the `invoice-data-core` configuration file `src/main/resources/META-INF/persistence.xml`
 
+![PersistentModel](/docs/images/PersistentModel_Version_1.4.png)
 ## Web Services (API)
 Web Services Java interfaces are generated from WSDL files using Apache CXF and maven. Implementations are located in the the invoice-data-app module and Java package se.sll.invoicedata.app.ws. Currently are all mappings from JAXB XML Beans to JPA Entity Beans carried out programmatically (plain java code) before invoking core services.
 
