@@ -1,7 +1,7 @@
-# Configuration Properties
-Tunable properties
+## Configuration Properties
+Tunable configuration settings
 
-On start the Web application reads configuration data from the user home directory, i.e. the user executing the application. The stander spring context instruction context:property-placeholder is used to load the file: `${user.home}/.invoicedata-config.properties`
+On start the Web application reads configuration data from the user home directory, i.e. the user executing the application. The stander spring context instruction `context:property-placeholder` is used to load the file: `${user.home}/.invoicedata-config.properties`
 
 The application can be executed in either spring profile prod or test, and depending on the active profile different default settings exists.
 
@@ -127,14 +127,14 @@ Most of the parameters have default values, se further below for a description o
  </tr>
 </table>
 
-Note: Never checkin/configure #database.updateStrategy = create-drop in production code/environment. This is only to be used in test environmment since as it's name suggests creates and drop the database tables in the end of test!_
+_Note: Never checkin/configure #database.updateStrategy = create-drop in production code/environment. This is only to be used in test environmment since as it's name suggests creates and drop the database tables in the end of test!_
 
 ***
 
-To activate prod profile use java option -Dspring.profiles.active=prod. In Tomcat environments this setting is typically added to ${tomcat.home}/bin/setenv.sh.
+To activate prod profile use java option `-Dspring.profiles.active=prod`. In Tomcat environments this setting is typically added to ${tomcat.home}/bin/setenv.sh.
 
 ## Log Level
-Configuration file is located under ${user.home}/sll-invoice-data/log4j.xml
+Configuration file is located under `${user.home}/sll-invoice-data/log4j.xml`
 
 Configuration levels are described [here](http://www-01.ibm.com/support/knowledgecenter/SSTNLG_6.2.0.1/com.ibm.wbe.uihelp.doc/doc/log4jlogginglevels.html).
 
