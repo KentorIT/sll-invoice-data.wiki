@@ -1,10 +1,10 @@
-# Main Components
+## Main Components
 There are four main components:
 
-* TD_MONITORING_1_0_0_R - Standard RIV-TA PingForConfiguration service contract schemas, all service producers are required to realize a PingForConfiguration service.
-* invoice-data-core - The core service layer (business logic) and database model layer (persistence)
-* invoice-data-app - The Web application with Web Services (API)
-* invoice-data-schemas - The RIV-TA Web Service definitions (contracts) in this service domain. RIV-TA applies the specification first pattern, i.e. the Java code is generated from WSDL, and the service domain is expected to be packaged according to a common convention.
+* **TD_MONITORING_1_0_0_R** - Standard RIV-TA PingForConfiguration service contract schemas, all service producers are required to realize a PingForConfiguration service.
+* **invoice-data-core** - The core service layer (business logic) and database model layer (persistence)
+* **invoice-data-app** - The Web application with Web Services (API)
+* **invoice-data-schemas** - The RIV-TA Web Service definitions (contracts) in this service domain. RIV-TA applies the specification first pattern, i.e. the Java code is generated from WSDL, and the service domain is expected to be packaged according to a common convention.
 
 ## Tech. Stack
 The technology stack is based on
@@ -15,10 +15,10 @@ The technology stack is based on
 * Spring data (JPA) 1.2 and Hibernate 3.6
 
 ## Component Structure
-An annotation driven approach has been selected over XML configuration files. Spring profiles are used to control settings for different purposes. At the time 3 spring profiles are in use: prod, test, db-embedded
+An annotation driven approach has been selected over XML configuration files. Spring profiles are used to control settings for different purposes. At the time 3 spring profiles are in use:` prod, test, db-embedded`
 
 ## Business logic
-Business logic belongs to the module invoice-data-core and service interfaces are located in the package se.sll.invoicedata.core.service with implementations loaded from se.sll.invoicedata.core.service.impl.
+Business logic belongs to the module invoice-data-core and service interfaces are located in the package `se.sll.invoicedata.core.service` with implementations loaded from `se.sll.invoicedata.core.service.impl`.
 
 Services carrying out transactions are supposed to be annotated as `@Transactional`. Also service implementations shall be annotated as `@Service`
 
