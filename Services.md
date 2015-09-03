@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 Public Services are following the national health care standard RIV-TA, which basically is standard SOAP Web Services. For more details regarding public Web Services please read the service contract description Swedish.
 
 There also exist a couple of internal RESTful services to administer price lists, i.e. master data for price lists are maintained by the business organization in an Excel sheet.
@@ -94,11 +94,11 @@ Example of curl command to upload new or update price lists:
 
 `$ curl -v -i -k -H "Accept: application/json" -H "Content-Type: application/json" --cert chain.pem:password --key vsfunderlag.key -d @[JSON-pricelist-filenamn] https://vsfunderlag.sll.se/invoicedata-web-app/admin/pricelists`
 
-JMX Services
+## JMX Services
 2 different JMX Beans exists:
 
-`se.sll.invoicedata.StatusBean`
-`se.sll.invoicedata.TestBean` _(only when spring profile test is active)_
+* `se.sll.invoicedata.StatusBean`
+* `se.sll.invoicedata.TestBean` _(only when spring profile test is active)_
 The StatusBean instruments main interfaces and different database operations. typical samples are number of requests, execution times, errors etc for a given history of requests (default is the last 1000).
 
 It also contains a healthCheck operation which tests database connectivity, memory allocation and logging features.
