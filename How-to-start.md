@@ -1,5 +1,4 @@
-# HOW TO
-New developer? How to start
+## New developer? How to start
 
 ## Introduction
 * [Application Architecture](Application-Architecture)
@@ -55,19 +54,18 @@ So switch to cd invoice-data-app/ run
 * Now your project is ready to be imported in Eclipse. Go in Eclipse, right click on the empty space under Projects select Import --> Import --> Maven --> Existing Maven Projects (Browse and select the project). Wait for the process to complete.
 * It is expected to report a Problem, 'Importing Maven Projects' has encountered a problem. Just click 'Ok' in the box. Under markers go to the Maven Problems, select all of them and delete them. This is due to the mismatch between maven and eclipse and there is no good solution yet.
 Now your project is clean without problems.
-* Right click on project invoice-data-core and run JUnit Test and if the test fails then you need to checkout master branch and compare what has changed and fix it. Master branch always has passing tests (ideally and as per our branching strategy). Read more Branching/Merging https://code.google.com/p/sll-invoice-data/wiki/BranchingMerging
+* Right click on project invoice-data-core and run JUnit Test and if the test fails then you need to checkout master branch and compare what has changed and fix it. Master branch always has passing tests (ideally and as per our branching strategy). Read more [Branching and Merging](Branching-and-Merging)
 
 ***
 
 ## Running application on Tomcat with in-memory database
 
 * Configure catalina.properties under project Servers localhost-config. In the end of the line add
-`spring.profiles.active=test` (for local deployment)
+`spring.profiles.active=test (for local deployment)`
 * Right click on project invoicedata-web-app select Properties then _Deployment Assembly --> Add --> Java Build Path Entries --> Ctrl + A (Select All) --> Finish --> Apply --> OK (Now the project is equipped with all the necessary libraries in the runtime)_
 * Right click on Tomcat link under "Servers" then Add/Remove projects. Add invoicedata-web-app
 * Start the server and go on
 `http://localhost:8080/invoicedata-web-app/`
 
-
-Advanced Configuration
-Use `.invoicedata_config.properties` under `C:/Users/<your account>/` to configure database properties and other configurations. With this you can run application on a MySQL server, use the rest of the configuration from the previous step
+## Advanced Configuration
+* Use `.invoicedata_config.properties` under `C:/Users/<your account>/` to configure database properties and other configurations. With this you can run application on a MySQL server, use the rest of the configuration from the previous step
