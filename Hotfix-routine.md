@@ -1,3 +1,5 @@
+### How to handle a hotfix on a release
+
 ## Introduction
 A detail on handling release and hotfix is described here: [http://nvie.com/posts/a-successful-git-branching-model/](http://nvie.com/posts/a-successful-git-branching-model/)
 
