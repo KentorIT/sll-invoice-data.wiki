@@ -4,7 +4,7 @@ An information service with the purpose to support invoice reconciliation proces
 ***
 
 ## Read More
-Architecture
-Build
-Configuration
-Services
+* [Application Architecture](Application-Architecture)
+* Build
+* Configuration
+* Services
