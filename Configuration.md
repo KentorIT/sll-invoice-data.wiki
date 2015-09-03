@@ -7,26 +7,129 @@ The application can be executed in either spring profile prod or test, and depen
 
 Most of the parameters have default values, se further below for a description of all properties.
 
-| Property name	| Description	| Type	| Default Prod Value	| Default Test Value   |  
-| --------------|:-------------:|:-----:|:---------------------:|:--------------------:| 
-| database.vendor | Hibernate property for vendor | String | MYSQL | H2 | 
-| database.dialect | Hibernate property for dialect | Class | org.hibernate.dialect.MySQLDialect	org.hibernate.dialect.H2Dialect | 
-| database.driver | Hibernate property for driver | Class | com.mysql.jdbc.Driver | org.h2.Driver
-| database.url | Connect string	| URL | jdbc:mysql://localhost:3306/vsfunderlag	| jdbc:h2:mem:invoice-data-test;MVCC=true | 
-| database.connections | Size of connection pool | int	| 10 | N/A | 
-| database.username | Username | String | vsfuAdmin | sa | 
-| database.username | Username | String | vsfuAdmin | sa | 
-| database.password | Password, has to be set locally | String | [TBD] | N/A | 
-| database.show-sql | Log statements | 	boolean | false	| false | 
-| database.format-sq | Pretty print statements | boolean | false | false | 
-| database.updateStrategy | Update database | String | validate	| create-drop | 
-| embedded-db.port | Dev only: Port for embedded database Web app. | int | N/A	| 8082 |
-| job.cron | Cron/quartz expression to run batch jobs, i.e. delete old data | crontab | 0 0 * * * ? | 0 0/1 * * * ?| 
-| invoicedata.monthTTL | Time to live in months for invoice data entities, zero means forever | int | 0 | 1 |
-| security.acl | Access list of x509 cert to allow (serialNumber field). Single wildcard (*) means all certificates. | String | * | N/A |
-| event.maxFindResultSize | Maximum size of event query results. To avoid out of memory situations. If a GetInvoiceData query exceeds this limit an error is returned, and the request fails entirely. | int | 30000 | 100 | 
+<table>
+ <tr>
+  <th>Property name</th>
+  <th>Description</th>
+  <th>Type</th>
+  <th>Default Prod Value</th>
+  <th>Default Test Value</th>
+ </tr>
+ <tr>
+  <td>database.vendor</td>
+  <td>Hibernate property for vendor</td>
+  <td>String</td>
+  <td>MYSQL</td>
+  <td>H2</td>
+ </tr>
 
-_Note: Never checkin/configure #database.updateStrategy = create-drop in production code/environment. This is only to be used in test environmment since as it's name suggests creates and drop the database tables in the end of test!_
+ <tr>
+  <td>database.dialect</td>
+  <td>Hibernate property for dialect</td>
+  <td>Class</td>
+  <td>org.hibernate.dialect.MySQLDialect</td>
+  <td>org.hibernate.dialect.H2Dialect</td>
+ </tr>
+ <tr>
+  <td>database.driver</td>
+  <td>Hibernate property for driver</td>
+  <td>Class</td>
+  <td>com.mysql.jdbc.Driver</td>
+  <td>org.h2.Driver</td>
+ </tr>
+ <tr>
+  <td>database.url</td>
+  <td>Connect string</td>
+  <td>URL</td>
+  <td>jdbc:mysql://localhost:3306/vsfunderlag</td>
+  <td>jdbc:h2:mem:invoice-data-test;MVCC=true</td>
+ </tr>
+ <tr>
+  <td>database.connections</td>
+  <td>Size of connection pool</td>
+  <td>int</td>
+  <td>10</td>
+  <td>N/A</td>
+ </tr>
+ <tr>
+  <td>database.connections</td>
+  <td>Size of connection pool</td>
+  <td>int</td>
+  <td>10</td>
+  <td>N/A</td>
+ </tr>
+ <tr>
+  <td>database.username</td>
+  <td>Username</td>
+  <td>String</td>
+  <td>vsfuAdmin</td>
+  <td>sa</td>
+ </tr>
+ <tr>
+  <td>database.username</td>
+  <td>Username</td>
+  <td>String</td>
+  <td>vsfuAdmin</td>
+  <td>sa</td>
+ </tr>
+ <tr>
+  <td>database.password</td>
+  <td>Password, has to be set locally</td>
+  <td>String</td>
+  <td>[TBD]</td>
+  <td>N/A</td>
+ </tr>
+ <tr>
+  <td>database.show-sql</td>
+  <td>Log statements</td>
+  <td>boolean</td>
+  <td>false</td>
+  <td>false</td>
+ </tr>
+ <tr>
+  <td>database.format-sq</td>
+  <td>Pretty print statements</td>
+  <td>boolean</td>
+  <td>false</td>
+  <td>false</td>
+ </tr>
+ <tr>
+  <td>database.updateStrategy</td>
+  <td>Update database</td>
+  <td>String</td>
+  <td>validate</td>
+  <td>create-drop</td></tr>
+ <tr>
+  <td>embedded-db.port</td>
+  <td>Dev only: Port for embedded database Web app.</td>
+  <td>int</td>
+  <td>N/A</td>
+  <td>8082/td></tr>
+ <tr>
+  <td>job.cron</td>
+  <td>Cron/quartz expression to run batch jobs, i.e. delete old data</td>
+  <td>crontab</td>
+  <td>0 0 * * * ?</td>
+  <td>0 0/1 * * * ?</td></tr>
+ <tr> 
+  <td>invoicedata.monthTTL</td>
+  <td>Time to live in months for invoice data entities, zero means forever</td>
+  <td>int</td>
+  <td>0</td>
+  <td>1</td>
+ </tr>
+ <tr>
+  <td>security.acl</td>
+  <td>Access list of x509 cert to allow (serialNumber field). Single wildcard (*) means all certificates.</td>
+  <td>String</td>
+  <td>*</td>
+  <td>N/A</td>
+ </tr>
+</table>
+
+Note: Never checkin/configure #database.updateStrategy = create-drop in production code/environment. This is only to be used in test environmment since as it's name suggests creates and drop the database tables in the end of test!_
+
+***
 
 To activate prod profile use java option -Dspring.profiles.active=prod. In Tomcat environments this setting is typically added to ${tomcat.home}/bin/setenv.sh.
 
@@ -34,3 +137,4 @@ To activate prod profile use java option -Dspring.profiles.active=prod. In Tomca
 Configuration file is located under ${user.home}/sll-invoice-data/log4j.xml
 
 Configuration levels are described [here](http://www-01.ibm.com/support/knowledgecenter/SSTNLG_6.2.0.1/com.ibm.wbe.uihelp.doc/doc/log4jlogginglevels.html).
+
