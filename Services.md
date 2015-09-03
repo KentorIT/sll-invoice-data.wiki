@@ -15,20 +15,59 @@ The path indicated below is from the application base URL and forward, out-of-th
  <tr>
   <td>RegisterInvoiceData</td>
   <td>/ws/registerInvoiceData/v1</td>
-  <td></td>
-  <td></td>
-  <td></td>
-	Registers business events, receipts of a performed care service
-CreateInvoiceData	/ws/createInvoiceData/v1	Creates an Invoice Data with assigned events.
-ViewInvoiceData	/ws/viewInvoiceData/v1	Returns a particular Invoice Data by the reference returned when using CreateInvoiceData?
-ListInvoiceData	/ws/listInvoiceData/v1	Lists existing Invocie Data objects.
-GetInvoiceData	/ws/getInvoiceData/v1	Returns unassigned events.
-PingForConfiguration	/ws/pingForConfiguration/v1	Checks if the component health is good, according to the RIV-TA specifikation
-Internal RESTful Services
-Name	Path	Description
-PriceLists	/admin/pricelists	GET, PUT Price Lists (array) in JSON format
-PriceList	/admin/pricelists/{id}	DELETE and GET a specifik price list in JSON format
-Schematic example of a Price List JSON object:
+  <td>Registers business events, receipts of a performed care service</td>
+ </tr>
+ <tr> 
+  <td>CreateInvoiceData</td>
+  <td>/ws/createInvoiceData/v1</td>
+  <td>Creates an Invoice Data with assigned events.</td>
+ </tr>	
+ <tr> 
+  <td>ViewInvoiceData</td>
+  <td>/ws/viewInvoiceData/v1</td>
+  <td>Returns a particular Invoice Data by the reference returned when using CreateInvoiceData?</td>
+ </tr>	
+ <tr> 
+  <td>ListInvoiceData</td>
+  <td>/ws/listInvoiceData/v1</td>
+  <td>Lists existing Invocie Data objects.</td>
+ </tr>
+ <tr> 
+  <td>GetInvoiceData</td>
+  <td>/ws/getInvoiceData/v1</td>
+  <td>Returns unassigned events.</td>
+ </tr>	
+ <tr> 
+  <td>PingForConfiguration</td>
+  <td>/ws/pingForConfiguration/v1</td>
+  <td>Checks if the component health is good, according to the RIV-TA specifikation.</td>
+ </tr>
+</table>	
+
+***
+
+## Internal RESTful Services
+<table>
+ <tr>
+  <th>Name</th>
+  <th>Path</th>
+  <th>Description</th>
+ </tr>
+ <tr>
+  <td>PriceLists</td>
+  <td>/admin/pricelists</td>
+  <td>GET, PUT Price Lists (array) in JSON format</td>
+ </tr>
+ <tr>
+  <td>PriceList</td>
+  <td>/admin/pricelists/{id}</td>
+  <td>DELETE and GET a specifik price list in JSON format</td>
+ </tr>
+</table>
+
+***
+
+## Schematic example of a Price List JSON object:
 
                     {
                         supplierId: "999999-ORG1",
@@ -46,20 +85,20 @@ Schematic example of a Price List JSON object:
                                  }
                         ]
                     }
-Updating Price
+## Updating Price
 In order to update price in the database you need to create a json object as described above (with a supplier and valid from date)
 
 The valid from date can be in the future or just greater than the current valid from date for the corresponding supplier
 
 Example of curl command to upload new or update price lists:
 
-$ curl -v -i -k -H "Accept: application/json" -H "Content-Type: application/json" --cert chain.pem:password --key vsfunderlag.key -d @[JSON-pricelist-filenamn] https://vsfunderlag.sll.se/invoicedata-web-app/admin/pricelists
+`$ curl -v -i -k -H "Accept: application/json" -H "Content-Type: application/json" --cert chain.pem:password --key vsfunderlag.key -d @[JSON-pricelist-filenamn] https://vsfunderlag.sll.se/invoicedata-web-app/admin/pricelists`
 
 JMX Services
 2 different JMX Beans exists:
 
-se.sll.invoicedata.StatusBean
-se.sll.invoicedata.TestBean (only when spring profile test is active)
+`se.sll.invoicedata.StatusBean`
+`se.sll.invoicedata.TestBean` _(only when spring profile test is active)_
 The StatusBean instruments main interfaces and different database operations. typical samples are number of requests, execution times, errors etc for a given history of requests (default is the last 1000).
 
 It also contains a healthCheck operation which tests database connectivity, memory allocation and logging features.
