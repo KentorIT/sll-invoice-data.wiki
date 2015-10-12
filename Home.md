@@ -12,3 +12,4 @@ An information service with the purpose to support invoice reconciliation proces
 * [How To](How-to-start)
 * [Build](Build)
 * [Hotfix routine](Hotfix-routine)
+* [Tools](Tools)
