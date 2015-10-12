@@ -1,0 +1,1 @@
+Since we use GIT, [SourceTree](https://www.sourcetreeapp.com/) is recommended as a GUI for GIT
