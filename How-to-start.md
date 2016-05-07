@@ -59,11 +59,10 @@ Now your project is clean without problems.
 ***
 
 ## Running application on Tomcat with in-memory database
-
-* Configure catalina.properties under project Servers localhost-config. In the end of the line add
-`spring.profiles.active=test (for local deployment)`
 * Right click on project invoicedata-web-app select Properties then _Deployment Assembly --> Add --> Java Build Path Entries --> Ctrl + A (Select All) --> Finish --> Apply --> OK (Now the project is equipped with all the necessary libraries in the runtime)_
 * Right click on Tomcat link under "Servers" then Add/Remove projects. Add invoicedata-web-app
+* Configure catalina.properties under project Servers localhost-config. In the end of the line add
+`spring.profiles.active=test (for local deployment)`
 * Start the server and go on
 `http://localhost:8080/invoicedata-web-app/`
 
