@@ -137,25 +137,3 @@ To activate prod profile use java option `-Dspring.profiles.active=prod`. In Tom
 Configuration file is located under `${user.home}/sll-invoice-data/log4j.xml`
 
 Configuration levels are described [here](http://www-01.ibm.com/support/knowledgecenter/SSTNLG_6.2.0.1/com.ibm.wbe.uihelp.doc/doc/log4jlogginglevels.html).
-
-Sample .invoicedata-config.properties (copy and paste)
---------------------------------------------------------------------------------
-#
-database.vendor = MYSQL
-database.dialect = org.hibernate.dialect.MySQLDialect
-database.driver = com.mysql.jdbc.Driver
-database.url = jdbc:mysql://localhost:3306/<database-name>
-database.connections = 10
-
-database.schema = <database-name>
-database.username = <user>
-database.password = <password>
-
-#database.updateStrategy = create-drop
-database.updateStrategy = validate
-
-# max number of objects to read from database
-event.maxFindResultSize = 25000
-
-#application version
-application.version = 2.1.0-SNAPSHOT-LOCAL Copy
