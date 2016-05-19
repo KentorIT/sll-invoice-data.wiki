@@ -40,7 +40,10 @@ Before we start let's configure the downloaded Eclipse with Maven and Java.
 * Switch your directory to sll-invoice-data/ in the command prompt and run maven command
 `mvn clean install`
 
-* ERROR/FAIL or problem building then make sure that no other instance of tomcat is running on port 8080. In most cases it is due to the address already being bound to some other server instance. Rerun the previous step!
+* ERROR/FAIL 
+  * Problem building then make sure that no other instance of tomcat is running on port 8080. In most cases it is due to the address already being bound to some other server instance. Rerun the previous step!
+  * license header missing
+  `mvn license:format`
 
 ***
 
