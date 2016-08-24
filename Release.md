@@ -14,3 +14,9 @@ From your develop branch run (don't forget git pull is not updated)
 * `mvn jgitflow:release-finish -DnoDeploy=true (noDeploy is set to true since we don't use Nexus)`
 * `git push (Push your changes)`
 * `git push --tags`
+* git checkout tags/<tag-number>
+* mvn clean install
+
+Installation package
+* War file: ..\<project-name>\invoice-data\invoice-data-app\target\invoicedata-web-app.war
+* Database script under ..\<project-name>\invoice-data\db_schema_and_update_scripts\Version-<v>\ if there exists any database script for that version.
