@@ -30,7 +30,7 @@ The path indicated below is from the application base URL and forward, out-of-th
  <tr> 
   <td>ListInvoiceData</td>
   <td>/ws/listInvoiceData/v1</td>
-  <td>Lists existing Invocie Data objects.</td>
+  <td>Lists existing Invoice Data objects.</td>
  </tr>
  <tr> 
   <td>GetInvoiceData</td>
